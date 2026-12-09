@@ -19,24 +19,28 @@ def load_css():
         }
 
         .stApp {
-            background:
-                radial-gradient(ellipse at 86% 7%, rgba(215, 245, 138, .22), transparent 30rem),
-                var(--paper);
+            background: var(--paper);
             color: var(--ink);
         }
 
         [data-testid="stHeader"] { background: transparent; }
         [data-testid="stAppViewContainer"] > .main .block-container {
-            max-width: 1160px;
+            max-width: 1040px;
             padding: 1.5rem 2rem 4rem;
         }
         #MainMenu, footer { visibility: hidden; }
+        [data-testid="stMarkdownContainer"] {
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
 
         .topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: .5rem 0 2.5rem;
+            gap: 1rem;
+            padding: .5rem 0 2rem;
         }
         .brand {
             display: flex;
@@ -83,88 +87,49 @@ def load_css():
             border-radius: 50%;
             background: #8dbd43;
         }
+        .hero-panel {
+            box-sizing: border-box;
+            width: 100%;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            border: 1px solid #dce5da;
+            border-radius: 1.1rem;
+            background: #fff;
+            box-shadow: 0 10px 32px rgba(32, 54, 41, .04);
+        }
+        .hero-panel * {
+            box-sizing: border-box;
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
         .hero-title {
-            max-width: 700px;
             margin: 0;
             color: var(--ink);
-            font-size: clamp(2.7rem, 5vw, 4.65rem);
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
             font-weight: 760;
-            letter-spacing: -.075em;
-            line-height: .99;
+            letter-spacing: -.065em;
+            line-height: 1.04;
         }
         .hero-title span { color: var(--green); }
         .hero-copy {
-            max-width: 560px;
-            margin: 1.25rem 0 0;
+            margin: 1rem 0 0;
             color: var(--muted);
-            font-size: 1.05rem;
-            line-height: 1.7;
+            font-size: 1rem;
+            line-height: 1.65;
         }
         .hero-note {
             display: flex;
             align-items: center;
             gap: .55rem;
-            margin-top: 1.5rem;
+            margin-top: 1.25rem;
             color: #53665b;
             font-size: .82rem;
             font-weight: 600;
         }
         .hero-note-mark { color: var(--green); font-weight: 800; }
 
-        .preview-card {
-            position: relative;
-            margin: .25rem 0 0 1rem;
-            padding: 1.25rem;
-            border: 1px solid rgba(226, 232, 226, .9);
-            border-radius: 1.25rem;
-            background: rgba(255, 255, 255, .86);
-            box-shadow: 0 24px 70px rgba(32, 54, 41, .09);
-            transform: rotate(1deg);
-        }
-        .preview-head, .preview-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .preview-head {
-            padding-bottom: 1rem;
-            color: var(--muted);
-            font-size: .65rem;
-            font-weight: 750;
-            letter-spacing: .1em;
-        }
-        .preview-badge {
-            padding: .3rem .55rem;
-            border-radius: 99px;
-            background: #eff6e2;
-            color: var(--green);
-            letter-spacing: .04em;
-        }
-        .preview-subject {
-            margin: .25rem 0 .85rem;
-            color: var(--ink);
-            font-size: .88rem;
-            font-weight: 700;
-        }
-        .preview-rule { height: 1px; background: var(--line); }
-        .preview-body {
-            padding: .75rem 0 1rem;
-            color: #59665f;
-            font-size: .77rem;
-            line-height: 1.65;
-        }
-        .preview-body p { margin: .45rem 0; }
-        .preview-signature { color: var(--ink); font-weight: 650; }
-        .preview-foot {
-            padding-top: .8rem;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: .68rem;
-        }
-        .preview-foot strong { color: var(--green); }
-
         .section-heading {
-            margin: 2.75rem 0 1rem;
+            margin: 2.25rem 0 1rem;
         }
         .section-heading h2 {
             margin: 0;
@@ -179,11 +144,16 @@ def load_css():
             font-size: .9rem;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
             border: 1px solid var(--line);
             border-radius: 1.1rem;
             background: #fff;
-            box-shadow: 0 12px 35px rgba(32, 54, 41, .045);
+            box-shadow: 0 10px 30px rgba(32, 54, 41, .04);
         }
+        div[data-testid="stTextInput"],
+        div[data-testid="stTextArea"] { min-width: 0; width: 100%; }
         div[data-testid="stTextInput"] label,
         div[data-testid="stTextArea"] label {
             color: #35463c;
@@ -192,9 +162,17 @@ def load_css():
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stTextArea"] textarea {
+            box-sizing: border-box;
+            width: 100%;
             border-color: #dce5dc;
             border-radius: .7rem;
             background: #fbfcfa;
+        }
+        div[data-testid="stTextArea"] textarea {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.55;
         }
         div[data-testid="stTextInput"] input:focus,
         div[data-testid="stTextArea"] textarea:focus {
@@ -226,12 +204,17 @@ def load_css():
             grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
             margin-top: 2rem;
+            min-width: 0;
+            max-width: 100%;
         }
         .step-card {
             display: flex;
             gap: .8rem;
             align-items: flex-start;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
+        .step-card > div:last-child { min-width: 0; }
         .step-number {
             display: grid;
             flex: 0 0 1.8rem;
@@ -260,8 +243,13 @@ def load_css():
             color: var(--ink);
             font-size: 1.15rem;
             font-weight: 720;
+            overflow-wrap: anywhere;
         }
-        .draft-caption { color: var(--muted); font-size: .82rem; }
+        .draft-caption {
+            color: var(--muted);
+            font-size: .82rem;
+            overflow-wrap: anywhere;
+        }
 
         @media (max-width: 760px) {
             [data-testid="stAppViewContainer"] > .main .block-container {
@@ -270,7 +258,6 @@ def load_css():
             .topbar { padding-bottom: 1.75rem; }
             .topbar-note { font-size: .6rem; }
             .hero-title { font-size: clamp(2.6rem, 12vw, 4rem); }
-            .preview-card { margin: 1.5rem 0 0; transform: none; }
             .section-heading { margin-top: 2rem; }
             .steps { grid-template-columns: 1fr; gap: 1rem; }
             div[data-testid="stButton"] > button[kind="primary"] {
@@ -289,29 +276,14 @@ def create_streamlit_app(llm, portfolio, clean_text):
         </div>
     """, unsafe_allow_html=True)
 
-    hero_copy, hero_preview = st.columns([1.2, .8], gap="large")
-    with hero_copy:
-        st.markdown("""
+    st.markdown("""
+        <div class="hero-panel">
             <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONALIZED OUTREACH, MADE SIMPLE</div>
             <h1 class="hero-title">Make the first email <span>feel less cold.</span></h1>
             <p class="hero-copy">Turn a job post into a thoughtful introduction, matched with the work that makes your team a fit.</p>
             <div class="hero-note"><span class="hero-note-mark">01</span> One job link in. A relevant draft out.</div>
-        """, unsafe_allow_html=True)
-    with hero_preview:
-        st.markdown("""
-            <div class="preview-card">
-                <div class="preview-head"><span>PERSONALIZED EMAIL</span><span class="preview-badge">DRAFT PREVIEW</span></div>
-                <div class="preview-subject">Subject: Your next engineering hire</div>
-                <div class="preview-rule"></div>
-                <div class="preview-body">
-                    <p>Hi Hiring Team,</p>
-                    <p>I came across your open role and saw an opportunity to help your team move faster with the right engineering support.</p>
-                    <p>Here are a few relevant projects from our portfolio...</p>
-                    <p class="preview-signature">Best,<br>Saikat</p>
-                </div>
-                <div class="preview-foot"><span>Tailored to the role</span><strong>READY TO REVIEW</strong></div>
-            </div>
-        """, unsafe_allow_html=True)
+        </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("""
         <div class="section-heading">
@@ -334,14 +306,13 @@ def create_streamlit_app(llm, portfolio, clean_text):
             '<p class="input-hint">Works best with a public job listing that includes the role description and required skills.</p>',
             unsafe_allow_html=True
         )
-
-    st.markdown("""
-        <div class="steps">
-            <div class="step-card"><div class="step-number">01</div><div><strong>Read the role</strong><span>We extract the job details and skills.</span></div></div>
-            <div class="step-card"><div class="step-number">02</div><div><strong>Find the fit</strong><span>Relevant portfolio work is matched to the role.</span></div></div>
-            <div class="step-card"><div class="step-number">03</div><div><strong>Draft your note</strong><span>Review and personalize before you send.</span></div></div>
-        </div>
-    """, unsafe_allow_html=True)
+        st.markdown("""
+            <div class="steps">
+                <div class="step-card"><div class="step-number">01</div><div><strong>Read the role</strong><span>We extract the job details and skills.</span></div></div>
+                <div class="step-card"><div class="step-number">02</div><div><strong>Find the fit</strong><span>Relevant portfolio work is matched to the role.</span></div></div>
+                <div class="step-card"><div class="step-number">03</div><div><strong>Draft your note</strong><span>Review and personalize before you send.</span></div></div>
+            </div>
+        """, unsafe_allow_html=True)
 
     if submit_button and url_input:
         draft_generation = st.session_state.get("draft_generation", 0) + 1
