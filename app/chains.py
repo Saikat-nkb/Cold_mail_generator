@@ -20,7 +20,7 @@ class Chain:
         self.llm = ChatGroq(
             temperature=0,
             groq_api_key=groq_api_key,
-            model_name="meta-llama/llama-4-scout-17b-16e-instruct"
+            model_name="openai/gpt-oss-120b"
         )
 
     def _get_api_key(self):
