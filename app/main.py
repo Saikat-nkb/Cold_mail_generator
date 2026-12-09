@@ -13,7 +13,7 @@ def load_css():
             --ink: #17251f;
             --muted: #68766f;
             --line: #e2e8e2;
-            --paper: #f5f7f2;
+            --paper: #fff;
             --green: #245c43;
             --lime: #d7f58a;
         }
@@ -25,49 +25,15 @@ def load_css():
 
         [data-testid="stHeader"] { background: transparent; }
         [data-testid="stAppViewContainer"] > .main .block-container {
-            max-width: 1040px;
-            padding: 1.5rem 2rem 4rem;
+            width: 100%;
+            max-width: none;
+            padding: 2rem clamp(1rem, 3vw, 3rem) 4rem;
         }
         #MainMenu, footer { visibility: hidden; }
         [data-testid="stMarkdownContainer"] {
             min-width: 0;
             max-width: 100%;
             overflow-wrap: anywhere;
-        }
-
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: .5rem 0 2rem;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: .7rem;
-            color: var(--ink);
-            font-size: 1.05rem;
-            font-weight: 750;
-            letter-spacing: -.04em;
-        }
-        .brand-mark {
-            display: grid;
-            width: 2.25rem;
-            height: 2.25rem;
-            place-items: center;
-            border-radius: .75rem;
-            background: var(--green);
-            color: var(--lime);
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-        .topbar-note {
-            color: var(--muted);
-            font-size: .75rem;
-            font-weight: 650;
-            letter-spacing: .09em;
-            text-transform: uppercase;
         }
 
         .eyebrow {
@@ -253,10 +219,8 @@ def load_css():
 
         @media (max-width: 760px) {
             [data-testid="stAppViewContainer"] > .main .block-container {
-                padding: 1rem 1rem 3rem;
+                padding: 1.25rem 1rem 3rem;
             }
-            .topbar { padding-bottom: 1.75rem; }
-            .topbar-note { font-size: .6rem; }
             .hero-title { font-size: clamp(2.6rem, 12vw, 4rem); }
             .section-heading { margin-top: 2rem; }
             .steps { grid-template-columns: 1fr; gap: 1rem; }
@@ -269,12 +233,6 @@ def load_css():
 
 def create_streamlit_app(llm, portfolio, clean_text):
     load_css()
-    st.markdown("""
-        <div class="topbar">
-            <div class="brand"><div class="brand-mark">C</div><span>coldmail</span></div>
-            <div class="topbar-note">AI-assisted outreach studio</div>
-        </div>
-    """, unsafe_allow_html=True)
 
     st.markdown("""
         <div class="hero-panel">
