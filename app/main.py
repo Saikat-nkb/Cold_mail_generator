@@ -12,10 +12,8 @@ def load_css():
             color-scheme: light;
             --ink: #17251f;
             --muted: #68766f;
-            --line: #e2e8e2;
             --paper: #fff;
             --green: #245c43;
-            --lime: #d7f58a;
         }
 
         .stApp {
@@ -56,11 +54,7 @@ def load_css():
         .hero-panel {
             box-sizing: border-box;
             width: 100%;
-            padding: clamp(1.5rem, 4vw, 3rem);
-            border: 1px solid #dce5da;
-            border-radius: 1.1rem;
-            background: #fff;
-            box-shadow: 0 10px 32px rgba(32, 54, 41, .04);
+            padding: 0 0 1.5rem;
         }
         .hero-panel * {
             box-sizing: border-box;
@@ -80,7 +74,7 @@ def load_css():
         .hero-copy {
             margin: 1rem 0 0;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 1.15rem;
             line-height: 1.65;
         }
         .hero-note {
@@ -89,7 +83,7 @@ def load_css():
             gap: .55rem;
             margin-top: 1.25rem;
             color: #53665b;
-            font-size: .82rem;
+            font-size: .95rem;
             font-weight: 600;
         }
         .hero-note-mark { color: var(--green); font-weight: 800; }
@@ -107,23 +101,14 @@ def load_css():
         .section-heading p {
             margin: .35rem 0 0;
             color: var(--muted);
-            font-size: .9rem;
-        }
-        div[data-testid="stVerticalBlockBorderWrapper"] {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 100%;
-            border: 1px solid var(--line);
-            border-radius: 1.1rem;
-            background: #fff;
-            box-shadow: 0 10px 30px rgba(32, 54, 41, .04);
+            font-size: 1.05rem;
         }
         div[data-testid="stTextInput"],
         div[data-testid="stTextArea"] { min-width: 0; width: 100%; }
         div[data-testid="stTextInput"] label,
         div[data-testid="stTextArea"] label {
             color: #35463c;
-            font-size: .82rem;
+            font-size: .95rem;
             font-weight: 650;
         }
         div[data-testid="stTextInput"] input,
@@ -163,7 +148,7 @@ def load_css():
         .input-hint {
             margin: .65rem 0 0;
             color: var(--muted);
-            font-size: .75rem;
+            font-size: .95rem;
         }
         .steps {
             display: grid;
@@ -182,26 +167,23 @@ def load_css():
         }
         .step-card > div:last-child { min-width: 0; }
         .step-number {
-            display: grid;
-            flex: 0 0 1.8rem;
-            height: 1.8rem;
-            place-items: center;
-            border-radius: .6rem;
-            background: #e7eedf;
+            display: block;
+            flex: 0 0 auto;
+            height: auto;
             color: var(--green);
-            font-size: .72rem;
+            font-size: .9rem;
             font-weight: 800;
         }
         .step-card strong {
             display: block;
             color: var(--ink);
-            font-size: .82rem;
+            font-size: .95rem;
         }
         .step-card span {
             display: block;
             margin-top: .2rem;
             color: var(--muted);
-            font-size: .73rem;
+            font-size: .9rem;
             line-height: 1.45;
         }
         .draft-title {
@@ -213,7 +195,7 @@ def load_css():
         }
         .draft-caption {
             color: var(--muted);
-            font-size: .82rem;
+            font-size: .95rem;
             overflow-wrap: anywhere;
         }
 
@@ -250,27 +232,26 @@ def create_streamlit_app(llm, portfolio, clean_text):
         </div>
     """, unsafe_allow_html=True)
 
-    with st.container(border=True):
-        url_col, button_col = st.columns([4, 1.35])
-        with url_col:
-            url_input = st.text_input(
-                "Job posting URL",
-                placeholder="https://careers.company.com/jobs/role",
-                help="Paste the full URL of the job posting you want to respond to."
-            )
-        with button_col:
-            submit_button = st.button("Generate my email", type="primary", use_container_width=True)
-        st.markdown(
-            '<p class="input-hint">Works best with a public job listing that includes the role description and required skills.</p>',
-            unsafe_allow_html=True
+    url_col, button_col = st.columns([4, 1.35])
+    with url_col:
+        url_input = st.text_input(
+            "Job posting URL",
+            placeholder="https://careers.company.com/jobs/role",
+            help="Paste the full URL of the job posting you want to respond to."
         )
-        st.markdown("""
-            <div class="steps">
-                <div class="step-card"><div class="step-number">01</div><div><strong>Read the role</strong><span>We extract the job details and skills.</span></div></div>
-                <div class="step-card"><div class="step-number">02</div><div><strong>Find the fit</strong><span>Relevant portfolio work is matched to the role.</span></div></div>
-                <div class="step-card"><div class="step-number">03</div><div><strong>Draft your note</strong><span>Review and personalize before you send.</span></div></div>
-            </div>
-        """, unsafe_allow_html=True)
+    with button_col:
+        submit_button = st.button("Generate my email", type="primary", use_container_width=True)
+    st.markdown(
+        '<p class="input-hint">Works best with a public job listing that includes the role description and required skills.</p>',
+        unsafe_allow_html=True
+    )
+    st.markdown("""
+        <div class="steps">
+            <div class="step-card"><div class="step-number">01</div><div><strong>Read the role</strong><span>We extract the job details and skills.</span></div></div>
+            <div class="step-card"><div class="step-number">02</div><div><strong>Find the fit</strong><span>Relevant portfolio work is matched to the role.</span></div></div>
+            <div class="step-card"><div class="step-number">03</div><div><strong>Draft your note</strong><span>Review and personalize before you send.</span></div></div>
+        </div>
+    """, unsafe_allow_html=True)
 
     if submit_button and url_input:
         draft_generation = st.session_state.get("draft_generation", 0) + 1
