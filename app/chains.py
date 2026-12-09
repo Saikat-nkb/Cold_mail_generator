@@ -28,7 +28,7 @@ class Chain:
         # Try to get from Streamlit secrets first
         try:
             return st.secrets["GROQ_API_KEY"]
-        except (KeyError, AttributeError):
+        except (KeyError, AttributeError, FileNotFoundError):
             # If not in Streamlit secrets, try environment variables
             return os.getenv("GROQ_API_KEY")
 
